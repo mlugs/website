@@ -12,25 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
-      - name: Setup Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.9'
-
-      - name: Upgrade pip
-        run: |
-          python3 -m pip install --upgrade pip
-
-      - name: Install dependencies
-        run: python3 -m pip install -r ./requirements.txt
-
-      - run: |
-          cd website
-          make html
+      # The pelican site in website/ is no longer built or published.
+      # Only the static placeholder in closed/ is deployed.
+      - name: Use placeholder for all old URLs
+        run: cp closed/index.html closed/404.html
 
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: website/output
+          publish_dir: closed
           cname: www.mlugs.de
